@@ -148,9 +148,12 @@ class EpaperDriver:
         Returns:
             True if display successful, False otherwise
         """
+        # Auto-initialize if needed (since we release GPIO after each display)
         if not self.is_initialized or self.epd is None:
-            logger.error("E-paper display not initialized")
-            return False
+            logger.debug("Auto-initializing display for image display...")
+            if not self.init_display():
+                logger.error("Failed to auto-initialize display")
+                return False
 
         try:
             # Validate image dimensions
@@ -177,6 +180,12 @@ class EpaperDriver:
             self.epd.refresh()
 
             logger.info("Image displayed successfully")
+
+            # Auto-release GPIO after display to allow other processes to use the display
+            logger.debug("Auto-releasing GPIO after display...")
+            self.epd.sleep()
+            self.is_initialized = False  # Mark as not initialized since GPIO are released
+
             return True
 
         except Exception as e:

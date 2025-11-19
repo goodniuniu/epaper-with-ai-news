@@ -6,8 +6,8 @@ Requires=ai-news-epaper.service
 [Timer]
 # Start 5 minutes after boot
 OnBootSec=5min
-# Run every 60 minutes (configurable in config.yml)
-OnUnitActiveSec=1min
+# Run every 10 minutes to get new content (for single article cycling)
+OnUnitActiveSec=10min
 # Accuracy window (allow some flexibility for system load)
 AccuracySec=1min
 Persistent=true

@@ -1,0 +1,426 @@
+{
+  "articles": [
+    {
+      "title": "京东零售视觉与 AIGC 部负责人李岩博士确认出席AICon北京站，分享从虚拟试穿到电商 AIGC",
+      "link": "https://www.infoq.cn/article/3hp9iQQmhOV9T19TAEaP?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-19T13:30:00",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/3hp9iQQmhOV9T19TAEaP?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/3hp9iQQmhOV9T19TAEaP?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "京东零售视觉与 AIGC 部负责人李岩博士确认出席AICon北京站，分享从虚拟试穿到电商 AIGC"
+      }
+    },
+    {
+      "title": "在iOS上运行Java：Gluon介绍OpenJDK移动资源和自动化构建流水线",
+      "link": "https://www.infoq.cn/article/oIaX4U60SVh38apM5UXo?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-19T12:55:37",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/oIaX4U60SVh38apM5UXo?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/oIaX4U60SVh38apM5UXo?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "在iOS上运行Java：Gluon介绍OpenJDK移动资源和自动化构建流水线"
+      }
+    },
+    {
+      "title": "HashiCorp的新指南提供了编写和调整Terraform模块的实用建议",
+      "link": "https://www.infoq.cn/article/SCEJdRWhzrVdP4pjOj1y?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-19T11:12:16",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/SCEJdRWhzrVdP4pjOj1y?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/SCEJdRWhzrVdP4pjOj1y?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "HashiCorp的新指南提供了编写和调整Terraform模块的实用建议"
+      }
+    },
+    {
+      "title": "KubeCon NA 2025：Salesforce通向AIOps和Agentic AI之路",
+      "link": "https://www.infoq.cn/article/ter8jgXrHtz3EpapFkVy?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-19T10:22:51",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/ter8jgXrHtz3EpapFkVy?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/ter8jgXrHtz3EpapFkVy?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "KubeCon NA 2025：Salesforce通向AIOps和Agentic AI之路"
+      }
+    },
+    {
+      "title": "突然！谷歌发布 Gemini 3：百万上下文 + 全链路 Agent直接封神！Claude 被秒成渣了",
+      "link": "https://www.infoq.cn/article/rLZITbeSzLCKpfDXOrDD?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-19T07:30:00",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/rLZITbeSzLCKpfDXOrDD?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/rLZITbeSzLCKpfDXOrDD?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "突然！谷歌发布 Gemini 3：百万上下文 + 全链路 Agent直接封神！Claude 被秒成渣了"
+      }
+    },
+    {
+      "title": "OceanBase 开源首款AI数据库SeekDB ：遵循 Apache 2.0 协议，三行代码构建一款AI应用",
+      "link": "https://www.infoq.cn/article/vrObFV2D0gu8c7E180RN?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-19T07:00:00",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/vrObFV2D0gu8c7E180RN?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/vrObFV2D0gu8c7E180RN?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "OceanBase 开源首款AI数据库SeekDB ：遵循 Apache 2.0 协议，三行代码构建一款AI应用"
+      }
+    },
+    {
+      "title": "琉球主权真的属于日本吗？",
+      "link": "http://www.huxiu.com/article/4806816.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-19T03:00:00",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/18/203459028994.png\" /> <p>琉球到底是不是日本的？先说结论，日本从未拥有过琉球的主权，历史不答应，法律不承认，琉球人也不买账。</p><p><a href=\"http://huxiu.link/ulxE\"><strong>下载虎嗅APP</strong><...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "[\n[\n2025-11-19 11:00\n琉球主权真的属于日本吗？\n北大研哥\n[\n]\n[\n]\n#霓虹国\n琉球到底是不是日本的？先说结论，日本从未拥有过琉球的主权，历史不答应，法律不承认，琉球人也不买账。\n频道: 视频\n北大研哥\n「财商科普」深度分析\n认证作者\n已在虎嗅发表 96 篇文章\n本内容由作者授权发布，观点仅代表作者本人，不代表虎嗅立场。\n如对本稿件有异议或投诉，请联系 tougao@huxiu com。\n正在改变与想要改变世界的人，都在\n虎嗅APP\n[\n赞赏\n关闭赞赏\n开启赞赏\n支持一下   修改\n确定\n]\n[\n]\n]\n]",
+        "key_points": [],
+        "original_title": "琉球主权真的属于日本吗？"
+      }
+    },
+    {
+      "title": "放任临终老人一天抽十根香烟，这家养老院居然还成了养老典范？",
+      "link": "http://www.huxiu.com/article/4806530.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-19T02:02:17",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/18/130002829409.jpg\" /> <p>日本养老新思路，老人可以随意出门，工作人员悄悄跟着防止走失；生鱼片、火锅照吃，喝酒聚餐都无妨......今天来给大家分享一下日本的大健康产业能给我们带来什么样的启发。</p><p><a href=\"http://huxiu.li...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "[\n[\n2025-11-19 10:02\n放任临终老人一天抽十根香烟，这家养老院居然还成了养老典范？\n投资人黄海\n[\n]\n[\n]\n#霓虹国\n日本养老新思路，老人可以随意出门，工作人员悄悄跟着防止走失；生鱼片、火锅照吃，喝酒聚餐都无妨 今天来给大家分享一下日本的大健康产业能给我们带来什么样的启发。\n频道: 视频\n投资人黄海\n投资人，消费行业研究者\n认证作者\n已在虎嗅发表 215 篇文章\n本内容由作者授权发布，观点仅代表作者本人，不代表虎嗅立场。\n如对本稿件有异议或投诉，请联系 tougao@huxiu",
+        "key_points": [],
+        "original_title": "放任临终老人一天抽十根香烟，这家养老院居然还成了养老典范？"
+      }
+    },
+    {
+      "title": "谷歌Gemini 3把GPT-5.1打成计量单位！马斯克奥特曼都服了",
+      "link": "https://www.qbitai.com/2025/11/354072.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-19T01:41:40",
+      "description": "全新智能体开发平台，杀入AI编程赛场",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "articlead begin\narticlead end\n谷歌Gemini 3把GPT-5 1打成计量单位！马斯克奥特曼都服了\n闻乐\n2025-11-19\n09:41:40\n来源：\n量子位\n摘要样式\n全新智能体开发平台，杀入AI编程赛场\n梦晨 闻乐 发自 凹非寺\n量子位 | 公众号 QbitAI\n不得了。\n谷歌Gemini 3 Pro进步太大了，与上一代2 1（狗头）。\n新模型在几乎所有基准测试中超过GPT-5",
+        "key_points": [],
+        "original_title": "谷歌Gemini 3把GPT-5.1打成计量单位！马斯克奥特曼都服了"
+      }
+    },
+    {
+      "title": "Microsoft, NVIDIA, and Anthropic forge AI compute alliance",
+      "link": "https://www.artificialintelligence-news.com/news/microsoft-nvidia-and-anthropic-forge-ai-compute-alliance/",
+      "source": "AI News",
+      "published_at": "2025-11-18T16:29:24",
+      "description": "<p>Microsoft, Anthropic, and NVIDIA are setting a bar for cloud infrastructure investment and AI model availability with a new compute alliance. This agreement signals a divergence from single-mode...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "<p>Microsoft, Anthropic, and NVIDIA are setting a bar for cloud infrastructure investment and AI model availability with a new compute alliance. This agreement signals a divergence from single-mode...",
+        "key_points": [],
+        "original_title": "Microsoft, NVIDIA, and Anthropic forge AI compute alliance"
+      }
+    },
+    {
+      "title": "Networking for AI: Building the foundation for real-time intelligence",
+      "link": "https://www.technologyreview.com/2025/11/18/1127997/networking-for-ai-building-the-foundation-for-real-time-intelligence/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2025-11-18T16:03:14",
+      "description": "The Ryder Cup is an almost-century-old tournament pitting Europe against the United States in an elite showcase of golf skill and strategy. At the 2025 event, nearly a quarter of a million spectato...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "In partnership withHPE\nThe Ryder Cup is an almost-century-old tournament pitting Europe against the United States in an elite showcase of golf skill and strategy At the 2025 event, nearly a quarter of a million spectators gathered to watch three days of fierce competition on the fairways",
+        "key_points": [
+          "The network may hold the key to further narrowing that gap"
+        ],
+        "original_title": "Networking for AI: Building the foundation for real-time intelligence"
+      }
+    },
+    {
+      "title": "Realizing value with AI inference at scale and in production",
+      "link": "https://www.technologyreview.com/2025/11/18/1128007/realizing-value-with-ai-inference-at-scale-and-in-production/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2025-11-18T16:02:16",
+      "description": "Training an AI model to predict equipment failures is an engineering achievement. But it&#8217;s not until prediction meets action—the moment that model successfully flags a malfunctioning machine—...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": {
+        "content": "In partnership withHPE\nTraining an AI model to predict equipment failures is an engineering achievement But it's not until prediction meets action—the moment that model successfully flags a malfunctioning machine—that true business transformation occurs",
+        "key_points": [
+          "Importantly, these quadrants are not mutually exclusive"
+        ],
+        "original_title": "Realizing value with AI inference at scale and in production"
+      }
+    },
+    {
+      "title": "Google’s new Gemini 3 “vibe-codes” responses and comes with its own agent",
+      "link": "https://www.technologyreview.com/2025/11/18/1128065/googles-gemini-3/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2025-11-18T16:00:07",
+      "description": "Google today unveiled Gemini 3, a major upgrade to its flagship multimodal model. The firm says the new model is better at reasoning, has more fluid multimodal capabilities (the ability to work acr...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Franklin Templeton & Wand AI bring agentic AI to asset management",
+      "link": "https://www.artificialintelligence-news.com/news/franklin-templeton-wand-ai-bring-agentic-ai-to-asset-management/",
+      "source": "AI News",
+      "published_at": "2025-11-18T15:09:52",
+      "description": "<p>Firms in the asset management industry are turning increasingly to generative and agentic AI to streamline operations, improve decision-making, and uncover new sources of alpha (the measure of a...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "AI web search risks: Mitigating business data accuracy threats",
+      "link": "https://www.artificialintelligence-news.com/news/ai-web-search-risks-mitigating-business-data-accuracy-threats/",
+      "source": "AI News",
+      "published_at": "2025-11-18T12:40:05",
+      "description": "<p>Over half of us now use AI to search the web, yet the stubbornly low data accuracy of common tools creates new business risks. While generative AI (GenAI) offers undeniable efficiency gains, a n...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Bain & Company issues AI Guide for CEOs, opens Singapore hub",
+      "link": "https://www.artificialintelligence-news.com/news/bain-company-issues-ai-guide-for-ceos-and-opens-singapore-hub/",
+      "source": "AI News",
+      "published_at": "2025-11-18T12:00:00",
+      "description": "<p>A new Bain &#38; Company report says many organisations in Southeast Asia are still stuck in early product testing because they treat AI as a set of tools rather than a change in how the busines...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "2025-2026赛季VEX机器人亚洲公开赛国际签名赛新闻发布会在京召开",
+      "link": "https://www.qbitai.com/2025/11/354050.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T11:18:49",
+      "description": "以智慧与科技，筑造和谐盛世为主题",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "NuwaAI V1.0发布！一句话生成数字人，全面升级数字生产力",
+      "link": "https://www.qbitai.com/2025/11/354039.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T11:12:12",
+      "description": "邦彦技术发布NuwaAI 1.0：打造行业首个可执行任务的智能体数字人平台",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "SC25 showcases the next phase of Dell and NVIDIA’s AI partnership",
+      "link": "https://www.artificialintelligence-news.com/news/sc25-showcases-the-next-phase-of-dell-and-nvidia-ai-partnership/",
+      "source": "AI News",
+      "published_at": "2025-11-18T09:00:00",
+      "description": "<p>At SC25, Dell Technologies and NVIDIA introduced new updates to their joint AI platform, aiming to make it easier for organisations to run a wider range of AI workloads, from older models to new...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "首个数字人国家标准，商汤牵头定义，正式发布！",
+      "link": "https://www.qbitai.com/2025/11/354033.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T08:21:52",
+      "description": "从定义行业标准到定义国家标准",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "18岁华人开源成果，火爆具身智能赛道",
+      "link": "https://www.qbitai.com/2025/11/353959.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T07:09:53",
+      "description": "刚满18岁，就俨然一名创业老兵",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "马斯克悄然发布Grok 4.1，霸榜大模型竞技场所有排行榜",
+      "link": "https://www.qbitai.com/2025/11/353733.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T07:01:25",
+      "description": "非思考模式超越了公开排行榜上所有其他模型的完整推理模式",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "2位斯坦福顶流博士，携手具身创业",
+      "link": "https://www.qbitai.com/2025/11/353901.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T06:59:46",
+      "description": "斯坦福系具身创业再添一员",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "AI视频进入“加速度”时代：30%加速＋细节随手P，等等党和抽卡党在拍我AI上有救了！",
+      "link": "https://www.qbitai.com/2025/11/353868.html",
+      "source": "量子位 AI",
+      "published_at": "2025-11-18T06:17:21",
+      "description": null,
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "高市早苗：丑陋的战争贩子、政治毒瘤",
+      "link": "http://www.huxiu.com/article/4806247.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-18T05:00:00",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/18/103316092887.jpg\" /> <p>本期视频博主素质低下，请谨慎观看——作为一个财经博主，我经常愿意理性思考，时刻保持客观审慎，尽可能不发表攻击性言论，尤其对人的外表发起攻击，但是这次我真的是忍不了了。</p><p><a href=\"http://huxiu.li...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Intuit and OpenAI join forces on new AI-powered experiences",
+      "link": "https://openai.com/index/intuit-partnership",
+      "source": "OpenAI Blog",
+      "published_at": "2025-11-18T05:00:00",
+      "description": "OpenAI and Intuit have entered a $100M+ multi-year partnership to launch Intuit app experiences in ChatGPT and expand Intuit’s use of OpenAI’s frontier models to power personalized financial tools.",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "The State of AI: How war will be changed forever",
+      "link": "https://www.technologyreview.com/2025/11/17/1127514/the-state-of-ai-the-new-rules-of-war/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2025-11-17T16:30:00",
+      "description": "Welcome back to The State of AI, a new collaboration between the Financial Times and MIT Technology Review. Every Monday, writers from both publications debate one aspect of the generative AI revol...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "OpenAI named Emerging Leader in Generative AI",
+      "link": "https://openai.com/index/gartner-2025-emerging-leader",
+      "source": "OpenAI Blog",
+      "published_at": "2025-11-17T10:00:00",
+      "description": "OpenAI has been named an Emerging Leader in Gartner’s 2025 Innovation Guide for Generative AI Model Providers. The recognition reflects our enterprise momentum, with over 1 million companies buildi...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "挑动安卓苹果对立，可能只是户晨风最小的一桩罪",
+      "link": "http://www.huxiu.com/article/4805884.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-17T09:40:00",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/17/121046776771.jpg\" /> <p>户晨风的所作所为到底有什么负面社会影响？踩了什么雷区？户晨风的安卓苹果理论为什么不能仅仅是一个梗和乐子呢？同样是卖祝福视频的互联网小丑，为啥平台非要下死手连他的淘宝店都要一起端掉呢？我们的网络空间真就连一个赛博小丑都容不下吗？<...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "“搞事”早苗这次离早夭不远了，日本人也要开始整日本人",
+      "link": "http://www.huxiu.com/article/4805766.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-17T07:40:00",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/16/105236917697.jpg\" /> <p>高市早苗这次玩大了，外交部直接“奉示”召见日本大使，还发了最高级别的旅行红色警告，内外舆论齐上阵，节奏快准狠。</p><p><a href=\"http://huxiu.link/ulxE\"><strong>下载虎嗅APP</st...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "中国6G技术咋回事？这么快就进入商用倒计时了？",
+      "link": "http://www.huxiu.com/article/4805621.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-17T05:00:00",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/15/164853198375.png\" /> <p>中国6G专利全球占比约40.3%，技术试验已完成第一阶段，储备关键技术超300项，杀疯了，全球第一。 &nbsp;今天咱就一口气聊一下6G网络它到底是啥？有啥用？利好哪些赛道？蕴藏了哪些机会？</p><p><a href=\"ht...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "拆仰望！揭比亚迪造发动机野心",
+      "link": "http://www.huxiu.com/article/4806038.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-17T03:42:01",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/17/105744488271.jpg\" /> <p>在新能源引领的时代，比亚迪为什么还要造一台稀有的水平对置发动机？冰箱彩电大沙发不是捷径，或许中国汽车高端化从来没有捷径可走。</p><p><a href=\"http://huxiu.link/ulxE\"><strong>下载虎嗅...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "一期视频带你了解Web3的全貌与未来方向",
+      "link": "http://www.huxiu.com/article/4805702.html?f=wangzhan",
+      "source": "虎嗅 科技",
+      "published_at": "2025-11-17T03:00:00",
+      "description": "<img src=\"https://img.huxiucdn.com/article/cover/202511/07/174147291914.png\" /> <p>我们这期视频来讲讲几个关于Web3相关的常见问题：Web2和Web3到底差别在哪里？是不是所有Web2公司都会被取代？普通人还能不能靠Web3暴富？做Web3开发的门槛高不高、收入怎么样？以及Web3目前到底发展到哪一步？</p...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Introducing OpenAI for Ireland",
+      "link": "https://openai.com/index/openai-for-ireland",
+      "source": "OpenAI Blog",
+      "published_at": "2025-11-14T04:00:00",
+      "description": "OpenAI launches OpenAI for Ireland, partnering with the Irish Government, Dogpatch Labs and Patch to help SMEs, founders and young builders use AI to innovate, boost productivity and build the next...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "OpenAI’s new LLM exposes the secrets of how AI really works",
+      "link": "https://www.technologyreview.com/2025/11/13/1127914/openais-new-llm-exposes-the-secrets-of-how-ai-really-works/",
+      "source": "MIT Technology Review AI",
+      "published_at": "2025-11-13T18:00:00",
+      "description": "ChatGPT maker OpenAI has built an experimental large language model that is far easier to understand than typical models. That’s a big deal, because today’s LLMs are black boxes: Nobody fully under...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Understanding neural networks through sparse circuits",
+      "link": "https://openai.com/index/understanding-neural-networks-through-sparse-circuits",
+      "source": "OpenAI Blog",
+      "published_at": "2025-11-13T10:00:00",
+      "description": "OpenAI is exploring mechanistic interpretability to understand how neural networks reason. Our new sparse model approach could make AI systems more transparent and support safer, more reliable beha...",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Introducing GPT-5.1 for developers",
+      "link": "https://openai.com/index/gpt-5-1-for-developers",
+      "source": "OpenAI Blog",
+      "published_at": "2025-11-13T00:00:00",
+      "description": "GPT-5.1 is now available in the API, bringing faster adaptive reasoning, extended prompt caching, improved coding performance, and new apply_patch and shell tools.",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "Piloting group chats in ChatGPT",
+      "link": "https://openai.com/index/group-chats-in-chatgpt",
+      "source": "OpenAI Blog",
+      "published_at": "2025-11-13T00:00:00",
+      "description": "We’re piloting group chats in ChatGPT to make collaboration simple. Bring others—and ChatGPT—into one shared conversation to plan, brainstorm, and create together.",
+      "cached_at": "2025-11-19T13:56:56.324977",
+      "summary": null
+    },
+    {
+      "title": "模力工场 020 周 AI 应用榜：灵臂 Lybic 登顶榜首，榜单聚光“Agent 原生工作基建”！",
+      "link": "https://www.infoq.cn/article/Xp87YYxt7m5ksRWw8S0D?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-18T20:00:00",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/Xp87YYxt7m5ksRWw8S0D?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T13:36:55.083081",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/Xp87YYxt7m5ksRWw8S0D?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "模力工场 020 周 AI 应用榜：灵臂 Lybic 登顶榜首，榜单聚光“Agent 原生工作基建”！"
+      }
+    },
+    {
+      "title": "Windows 要变成“Agent OS”？微软遭开发者强烈反对，印度裔掌舵人被骂到关回复",
+      "link": "https://www.infoq.cn/article/wsFfeBxtMrlJdYouTX4a?utm_source=rss&utm_medium=article",
+      "source": "InfoQ China AI",
+      "published_at": "2025-11-18T18:51:40",
+      "description": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/wsFfeBxtMrlJdYouTX4a?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+      "cached_at": "2025-11-19T12:56:57.878439",
+      "summary": {
+        "content": "<div align=\"right\"><a href=\"https://www.infoq.cn/article/wsFfeBxtMrlJdYouTX4a?utm_source=rss&amp;utm_medium=article\">点击查看原文></a></div>",
+        "key_points": [],
+        "original_title": "Windows 要变成“Agent OS”？微软遭开发者强烈反对，印度裔掌舵人被骂到关回复"
+      }
+    }
+  ],
+  "last_updated": "2025-11-19T13:56:56.325415",
+  "version": "1.0"
+}

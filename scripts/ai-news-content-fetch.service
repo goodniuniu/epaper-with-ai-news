@@ -1,0 +1,26 @@
+[Unit]
+Description=AI News Content Fetch Service
+Documentation=https://github.com/epaper-with-ai-news
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/admin/Github/epaper-with-ai-news/scripts/content_fetch_service.py --daemon
+WorkingDirectory=/home/admin/Github/epaper-with-ai-news
+User=admin
+Group=admin
+Restart=always
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-news-content-fetch
+
+# Security settings
+ReadWritePaths=/var/log /tmp /home/admin/Github/epaper-with-ai-news
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from layout import LayoutEngine, TextLine
 from config import Config
+from content_summarizer import ArticleSummary
 
 logger = logging.getLogger(__name__)
 
@@ -177,6 +178,409 @@ class ImageRenderer:
         image = self.render_text_to_image(lines, background_color, text_color)
 
         return image
+
+    def render_summaries(self, summaries: List[ArticleSummary], current_time: datetime,
+                         background_color: str = "white",
+                         text_color: str = "black") -> Image.Image:
+        """
+        Render AI-summarized articles to PIL image
+
+        Args:
+            summaries: List of article summaries to render
+            current_time: Current datetime
+            background_color: Background color
+            text_color: Text color
+
+        Returns:
+            PIL image with rendered article summaries
+        """
+        logger.info(f"Rendering {len(summaries)} article summaries")
+
+        # Check if single article mode is enabled
+        if hasattr(self.config, 'content_processing') and self.config.content_processing.single_article_mode:
+            # Render single article detailed view
+            lines = self._create_single_article_layout(summaries, current_time, text_color)
+        else:
+            # Render multiple articles
+            lines = self._create_summary_layout(summaries, current_time, text_color)
+
+        # Render layout to image
+        image = self.render_text_to_image(lines, background_color, text_color)
+
+        return image
+
+    def _create_single_article_layout(self, summaries: List[ArticleSummary], current_time: datetime, text_color: str = "black") -> List[TextLine]:
+        """
+        Create detailed layout for a single article summary with improved readability
+
+        Args:
+            summaries: List of article summaries (first one will be displayed)
+            current_time: Current datetime
+            text_color: Text color
+
+        Returns:
+            List of TextLine objects
+        """
+        lines = []
+
+        if not summaries:
+            return lines
+
+        summary = summaries[0]  # Use only the first summary
+        article = summary.original_article
+        import re
+
+        # Start with top margin for better spacing
+        current_y = 8
+
+        # Compact title with emoji icons
+        title_parts = []
+        if self.config.display_content.show_date:
+            title_parts.append(current_time.strftime("%m-%d"))
+        if self.config.display_content.show_time:
+            title_parts.append(current_time.strftime("%H:%M"))
+
+        title = f"📰 AI新闻 {' | '.join(title_parts)}" if title_parts else "📰 AI新闻"
+
+        # Use smaller font for title to save space
+        title_lines = self.layout_engine.wrap_text(
+            title,
+            self.layout_engine.headline_font,  # Use headline font instead of large
+            self.layout_engine.content_region.width
+        )
+
+        for title_line in title_lines:
+            lines.append(TextLine(
+                text=title_line,
+                x=0,
+                y=current_y,
+                font_size=self.display.font_size_headline,
+                font=self.layout_engine.headline_font,
+                color="black"
+            ))
+            current_y += self.layout_engine.calculate_text_height(self.layout_engine.headline_font) + 3
+
+        # Separator line
+        current_y += 2
+        lines.append(TextLine(
+            text="─" * 25,
+            x=0,
+            y=current_y,
+            font_size=self.display.font_size_meta,
+            font=self.layout_engine.meta_font,
+            color="black"
+        ))
+        current_y += self.layout_engine.calculate_text_height(self.layout_engine.meta_font) + 6
+
+        # Article source and date with icons
+        source_info = f"📍 {article.source}"
+        if hasattr(article, 'published_at') and article.published_at:
+            source_info += f" | 🕐 {article.published_at.strftime('%m-%d %H:%M')}"
+
+        lines.append(TextLine(
+            text=source_info,
+            x=0,
+            y=current_y,
+            font_size=self.display.font_size_meta,
+            font=self.layout_engine.meta_font,
+            color="black"
+        ))
+        current_y += self.layout_engine.calculate_text_height(self.layout_engine.meta_font) + 8
+
+        # Article title with improved wrapping and spacing
+        title_lines = self.layout_engine.wrap_text(
+            article.title,
+            self.layout_engine.headline_font,  # Use headline font for article title
+            self.layout_engine.content_region.width
+        )
+
+        for title_line in title_lines:
+            if current_y + self.layout_engine.calculate_text_height(self.layout_engine.headline_font) > 320:  # Leave margin
+                break
+
+            lines.append(TextLine(
+                text=title_line,
+                x=0,
+                y=current_y,
+                font_size=self.display.font_size_headline,
+                font=self.layout_engine.headline_font,
+                color="black"
+            ))
+            current_y += self.layout_engine.calculate_text_height(self.layout_engine.headline_font) + 4  # More spacing
+
+        # Another separator
+        current_y += 4
+        lines.append(TextLine(
+            text="─" * 20,
+            x=0,
+            y=current_y,
+            font_size=self.display.font_size_meta,
+            font=self.layout_engine.meta_font,
+            color="black"
+        ))
+        current_y += self.layout_engine.calculate_text_height(self.layout_engine.meta_font) + 8
+
+        # Summary section with better label
+        lines.append(TextLine(
+            text="📝 内容概要",
+            x=0,
+            y=current_y,
+            font_size=self.display.font_size_headline,
+            font=self.layout_engine.headline_font,
+            color="black"
+        ))
+        current_y += self.layout_engine.calculate_text_height(self.layout_engine.headline_font) + 6
+
+        # Summary content with improved formatting
+        if summary.summary:
+            summary_text = summary.summary
+            # Remove HTML tags if present
+            summary_text = re.sub(r'<[^>]+>', '', summary_text)
+
+            # Clean up extra whitespace
+            summary_text = re.sub(r'\s+', ' ', summary_text).strip()
+
+            # Get appropriate length
+            max_chars = self.config.content_processing.summary_length if hasattr(self.config, 'content_processing') else 400
+
+            if len(summary_text) > max_chars:
+                summary_text = summary_text[:max_chars-3] + "..."
+
+            # Smart wrapping with better spacing
+            summary_lines = self.layout_engine.wrap_text(
+                summary_text,
+                self.layout_engine.summary_font,  # Use summary font for better readability
+                self.layout_engine.content_region.width - 4  # Small margin
+            )
+
+            for summary_line in summary_lines:
+                if current_y + self.layout_engine.calculate_text_height(self.layout_engine.summary_font) > 310:  # Leave margin
+                    break
+
+                lines.append(TextLine(
+                    text=summary_line,
+                    x=4,  # Small indentation
+                    y=current_y,
+                    font_size=self.display.font_size_summary,
+                    font=self.layout_engine.summary_font,
+                    color="black"
+                ))
+                current_y += self.layout_engine.calculate_text_height(self.layout_engine.summary_font) + 5  # Good line spacing
+
+        # Key points section (only if we have space)
+        if summary.key_points and current_y < 260:
+            current_y += 8
+            lines.append(TextLine(
+                text="🔑 关键要点",
+                x=0,
+                y=current_y,
+                font_size=self.display.font_size_headline,
+                font=self.layout_engine.headline_font,
+                color="black"
+            ))
+            current_y += self.layout_engine.calculate_text_height(self.layout_engine.headline_font) + 6
+
+            # Show up to 2 key points with better formatting
+            for i, point in enumerate(summary.key_points[:2]):
+                if current_y + self.layout_engine.calculate_text_height(self.layout_engine.key_points_font) > 310:
+                    break
+
+                # Clean the point text
+                point_text = str(point).strip()
+                point_text = re.sub(r'<[^>]+>', '', point_text)
+                point_text = re.sub(r'\s+', ' ', point_text)  # Clean whitespace
+
+                # Truncate if too long
+                if len(point_text) > 80:
+                    point_text = point_text[:77] + "..."
+
+                # Better bullet point with proper spacing
+                lines.append(TextLine(
+                    text=f"• {point_text}",
+                    x=12,  # More indentation
+                    y=current_y,
+                    font_size=self.display.font_size_key_points,
+                    font=self.layout_engine.key_points_font,
+                    color="black"
+                ))
+                current_y += self.layout_engine.calculate_text_height(self.layout_engine.key_points_font) + 4
+
+        # Page indicator at bottom
+        if hasattr(self, '_page_info') and self._page_info and current_y < 330:
+            lines.append(TextLine(
+                text=self._page_info,
+                x=0,
+                y=340,
+                font_size=self.display.font_size_meta,
+                font=self.layout_engine.meta_font,
+                color="black"
+            ))
+
+        return lines
+
+    def _create_summary_layout(self, summaries: List[ArticleSummary], current_time: datetime, text_color: str = "black") -> List[TextLine]:
+        """
+        Create text layout from article summaries
+
+        Args:
+            summaries: List of article summaries
+            current_time: Current datetime
+
+        Returns:
+            List of TextLine objects
+        """
+        lines = []
+
+        # Title section
+        title = self.config.display_content.title_text
+        if self.config.display_content.show_date:
+            date_str = current_time.strftime("%m-%d")
+            title += f" ({date_str})"
+        if self.config.display_content.show_time:
+            time_str = current_time.strftime("%H:%M")
+            title += f" {time_str}"
+
+        title_lines = self.layout_engine.wrap_text(
+            title,
+            self.layout_engine.title_font,
+            self.layout_engine.content_region.width
+        )
+
+        title_y = self.layout_engine.header_region.y
+        for title_line in title_lines:
+            lines.append(TextLine(
+                text=title_line,
+                x=self.layout_engine.header_region.x,
+                y=title_y,
+                font_size=self.display.font_size_title,
+                font=self.layout_engine.title_font,
+                color="black"
+            ))
+            title_y += self.layout_engine.calculate_text_height(self.layout_engine.title_font) + 2
+
+        # Article summaries section
+        current_y = self.layout_engine.content_region.y
+        article_number = 1
+
+        for summary in summaries:
+            if current_y + 100 > self.layout_engine.content_region.y + self.layout_engine.content_region.height:
+                logger.debug(f"Reached content height limit after article {article_number - 1}")
+                break
+
+            article = summary.original_article
+
+            # Article title
+            title_text = f"{article_number}. {article.title}"
+            title_lines = self.layout_engine.wrap_text(
+                title_text,
+                self.layout_engine.headline_font,
+                self.layout_engine.content_region.width
+            )
+
+            # Render title lines
+            for title_line in title_lines:
+                if current_y + self.layout_engine.calculate_text_height(self.layout_engine.headline_font) > self.layout_engine.content_region.y + self.layout_engine.content_region.height:
+                    break
+
+                lines.append(TextLine(
+                    text=title_line,
+                    x=self.layout_engine.content_region.x,
+                    y=current_y,
+                    font_size=self.display.font_size_headline,
+                    font=self.layout_engine.headline_font,
+                    color=text_color
+                ))
+                current_y += self.layout_engine.calculate_text_height(self.layout_engine.headline_font) + self.display.line_spacing
+
+            # Article summary
+            summary_text = summary.summary
+            if summary_text:
+                # Add prefix to indicate it's a summary
+                summary_text = f"▸ {summary_text}"
+                summary_lines = self.layout_engine.wrap_text(
+                    summary_text,
+                    self.layout_engine.summary_font,
+                    self.layout_engine.content_region.width - 10  # Indent
+                )
+
+                for summary_line in summary_lines:
+                    if current_y + self.layout_engine.calculate_text_height(self.layout_engine.summary_font) > self.layout_engine.content_region.y + self.layout_engine.content_region.height:
+                        break
+
+                    lines.append(TextLine(
+                        text=summary_line,
+                        x=self.layout_engine.content_region.x + 10,  # Indent
+                        y=current_y,
+                        font_size=self.display.font_size_summary,
+                        font=self.layout_engine.summary_font,
+                        color=text_color
+                    ))
+                    current_y += self.layout_engine.calculate_text_height(self.layout_engine.summary_font) + self.display.line_spacing
+
+            # Key points
+            if summary.key_points:
+                for point in summary.key_points[:2]:  # Max 2 key points
+                    if current_y + self.layout_engine.calculate_text_height(self.layout_engine.key_points_font) > self.layout_engine.content_region.y + self.layout_engine.content_region.height:
+                        break
+
+                    point_text = f"• {point}"
+                    if len(point_text) > 80:  # Truncate long points
+                        point_text = point_text[:77] + "..."
+
+                    lines.append(TextLine(
+                        text=point_text,
+                        x=self.layout_engine.content_region.x + 15,  # More indent
+                        y=current_y,
+                        font_size=self.display.font_size_key_points,
+                        font=self.layout_engine.key_points_font,
+                        color=text_color
+                    ))
+                    current_y += self.layout_engine.calculate_text_height(self.layout_engine.key_points_font) + self.display.line_spacing
+
+            # Source and date
+            if self.config.display_content.show_source:
+                source_text = f"— {article.source}"
+                if hasattr(article, 'published_at') and article.published_at:
+                    source_text += f" • {article.published_at.strftime('%m-%d %H:%M')}"
+
+                lines.append(TextLine(
+                    text=source_text,
+                    x=self.layout_engine.content_region.x + 5,
+                    y=current_y,
+                    font_size=self.display.font_size_meta - 1,  # Smaller font
+                    font=self.layout_engine.meta_font,
+                    color=text_color
+                ))
+                current_y += self.layout_engine.calculate_text_height(self.layout_engine.meta_font) + self.display.line_spacing + 3
+
+            current_y += 8  # Extra space between articles
+            article_number += 1
+
+        # Footer section
+        if self.config.display_content.show_update_time:
+            footer_text = f"Updated: {current_time.strftime('%H:%M')} | AI Summary"
+        else:
+            footer_text = "AI News Summary"
+
+        footer_lines = self.layout_engine.wrap_text(
+            footer_text,
+            self.layout_engine.meta_font,
+            self.layout_engine.footer_region.width
+        )
+
+        footer_y = self.layout_engine.footer_region.y
+        for footer_line in footer_lines:
+            lines.append(TextLine(
+                text=footer_line,
+                x=self.layout_engine.footer_region.x,
+                y=footer_y,
+                font_size=self.display.font_size_meta,
+                font=self.layout_engine.meta_font,
+                color=text_color
+            ))
+            footer_y += self.layout_engine.calculate_text_height(self.layout_engine.meta_font)
+
+        return lines
 
     def render_empty_state(self, current_time: datetime,
                          background_color: str = "white",

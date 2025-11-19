@@ -22,6 +22,8 @@ class DisplayConfig:
     font_file_fallback: str
     font_size_title: int
     font_size_headline: int
+    font_size_summary: int
+    font_size_key_points: int
     font_size_meta: int
     line_spacing: int
     margin: int
@@ -40,9 +42,12 @@ class FeedConfig:
 class RefreshConfig:
     """Refresh configuration"""
     max_articles: int
+    articles_per_page: int
     lookback_hours: int
     interval_minutes: int
+    cycle_interval: int
     timezone: str
+    pagination_mode: bool
 
 @dataclass
 class NetworkConfig:
@@ -60,6 +65,18 @@ class LoggingConfig:
     backup_count: int
 
 @dataclass
+class ContentProcessingConfig:
+    """Content processing configuration"""
+    enable_summarization: bool
+    max_articles_to_process: int
+    summary_length: int
+    cache_duration_hours: int
+    content_fetch_delay: float
+    single_article_mode: bool
+    articles_per_page: int
+    cycle_interval: int
+
+@dataclass
 class DisplayContentConfig:
     """Display content configuration"""
     title_text: str
@@ -69,6 +86,39 @@ class DisplayContentConfig:
     show_update_time: bool
     empty_message: str
     error_message: str
+
+@dataclass
+class OfflineCacheConfig:
+    """Offline cache configuration"""
+    enabled: bool
+    max_cached_articles: int
+    batch_fetch_count: int
+    cache_file: str
+    image_cache_dir: str
+    max_image_cache: int
+    fallback_content_hours: int
+    auto_refresh_when_online: bool
+
+@dataclass
+class ServicesConfig:
+    """Decoupled services configuration"""
+    enabled: bool
+    interval_minutes: int
+    max_articles_per_fetch: int = 50
+
+@dataclass
+class DisplaySchedulerConfig:
+    """Display scheduler configuration"""
+    enabled: bool
+    interval_minutes: int
+    min_display_interval: int
+    random_on_empty: bool
+
+@dataclass
+class HealthMonitorConfig:
+    """Health monitor configuration"""
+    enabled: bool
+    check_interval_minutes: int
 
 @dataclass
 class EpaperDriverConfig:
@@ -99,8 +149,13 @@ class Config:
         self.refresh: Optional[RefreshConfig] = None
         self.network: Optional[NetworkConfig] = None
         self.logging: Optional[LoggingConfig] = None
+        self.content_processing: Optional[ContentProcessingConfig] = None
         self.display_content: Optional[DisplayContentConfig] = None
         self.epaper_driver: Optional[EpaperDriverConfig] = None
+        self.offline_cache: Optional[OfflineCacheConfig] = None
+        self.services: Optional[ServicesConfig] = None
+        self.display_scheduler: Optional[DisplaySchedulerConfig] = None
+        self.health_monitor: Optional[HealthMonitorConfig] = None
 
         self.load()
 
@@ -143,13 +198,33 @@ class Config:
         logging_data = self._raw_config.get('logging', {})
         self.logging = LoggingConfig(**logging_data)
 
+        # Parse content processing configuration
+        content_proc_data = self._raw_config.get('content_processing', {})
+        self.content_processing = ContentProcessingConfig(**content_proc_data)
+
         # Parse display content configuration
         content_data = self._raw_config.get('display_content', {})
         self.display_content = DisplayContentConfig(**content_data)
 
+        # Parse offline cache configuration
+        cache_data = self._raw_config.get('offline_cache', {})
+        self.offline_cache = OfflineCacheConfig(**cache_data)
+
         # Parse e-paper driver configuration
         driver_data = self._raw_config.get('epaper_driver', {})
         self.epaper_driver = EpaperDriverConfig(**driver_data)
+
+        # Parse services configuration
+        services_data = self._raw_config.get('services', {})
+        if services_data:
+            content_fetch_data = services_data.get('content_fetch', {})
+            self.services = ServicesConfig(**content_fetch_data)
+
+            display_scheduler_data = services_data.get('display_scheduler', {})
+            self.display_scheduler = DisplaySchedulerConfig(**display_scheduler_data)
+
+            health_monitor_data = services_data.get('health_monitor', {})
+            self.health_monitor = HealthMonitorConfig(**health_monitor_data)
 
     def _validate_config(self):
         """Validate configuration values"""

@@ -59,6 +59,8 @@ class LayoutEngine:
         # Initialize fonts
         self.title_font = self._load_font(self.display.font_file, self.display.font_size_title)
         self.headline_font = self._load_font(self.display.font_file, self.display.font_size_headline)
+        self.summary_font = self._load_font(self.display.font_file, self.display.font_size_summary)
+        self.key_points_font = self._load_font(self.display.font_file, self.display.font_size_key_points)
         self.meta_font = self._load_font(self.display.font_file, self.display.font_size_meta)
 
         # Define layout regions

@@ -1,0 +1,16 @@
+[Unit]
+Description=Run AI News Display Scheduler Periodically
+Documentation=https://github.com/epaper-with-ai-news
+Requires=ai-news-display-scheduler.service
+
+[Timer]
+# Start 3 minutes after boot
+OnBootSec=3min
+# Run every 1 minute to update display
+OnUnitActiveSec=1min
+# Accuracy window (allow some flexibility for system load)
+AccuracySec=30s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

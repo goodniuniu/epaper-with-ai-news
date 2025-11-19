@@ -1,0 +1,16 @@
+[Unit]
+Description=Run AI News Content Fetch Periodically
+Documentation=https://github.com/epaper-with-ai-news
+Requires=ai-news-content-fetch.service
+
+[Timer]
+# Start 2 minutes after boot
+OnBootSec=2min
+# Run every 10 minutes to fetch new content
+OnUnitActiveSec=10min
+# Accuracy window (allow some flexibility for system load)
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

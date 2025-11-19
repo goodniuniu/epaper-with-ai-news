@@ -6,19 +6,98 @@ display:
   rotation: 0                   # Display rotation (0, 90, 180, 270)
   font_file: "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc"
   font_file_fallback: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-  font_size_title: 20           # Title font size (smaller for more content)
-  font_size_headline: 16        # News headline font size (smaller for more content)
-  font_size_meta: 10            # Metadata (date, source) font size (smaller)
-  line_spacing: 2               # Line spacing in pixels (tighter)
-  margin: 8                     # Margin around content (smaller)
-  title_height: 40              # Space for title bar
-  footer_height: 25             # Space for footer
+  font_size_title: 18           # Title font size (reduced for more space)
+  font_size_headline: 16        # News headline font size (increased for better readability)
+  font_size_summary: 15         # Summary content font size (larger for better readability)
+  font_size_key_points: 14      # Key points font size (larger for better readability)
+  font_size_meta: 9             # Metadata (date, source) font size (smaller)
+  line_spacing: 1               # Line spacing in pixels (minimum for compactness)
+  margin: 6                     # Margin around content (reduced)
+  title_height: 35              # Space for title bar (reduced)
+  footer_height: 20             # Space for footer (reduced)
 
 feeds:
-  - name: "Wired AI"
-    url: "https://www.wired.com/feed/tag/ai/latest/rss"
+  # Primary Chinese sources (more accessible in China mainland)
+  - name: "36氪 AI"
+    url: "https://36kr.com/search?q=AI&format=RSS"
+    enabled: true
+    max_items: 8
+  - name: "虎嗅 科技"
+    url: "https://www.huxiu.com/rss/0.xml"  # Technology focused
+    enabled: true
+    max_items: 8
+  - name: "机器之心"
+    url: "https://www.jiqizhixin.com/rss"
+    enabled: true
+    max_items: 8
+  - name: "量子位 AI"
+    url: "https://www.qbitai.com/feed"
+    enabled: true
+    max_items: 8
+  - name: "InfoQ China AI"
+    url: "https://www.infoq.cn/feed?topic=1"  # AI topics
+    enabled: true
+    max_items: 6
+  - name: "CSDN AI"
+    url: "https://blog.csdn.net/nav/ai/rss"
+    enabled: true
+    max_items: 6
+  - name: "博客园 AI"
+    url: "https://www.cnblogs.com/cate/ai/rss"
+    enabled: true
+    max_items: 6
+
+  # International sources (usually accessible in China)
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss.xml"
+    enabled: true
+    max_items: 6
+  - name: "Google AI Blog"
+    url: "https://ai.googleblog.com/feeds/posts/default"
     enabled: true
     max_items: 5
+  - name: "MIT Technology Review AI"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    enabled: true
+    max_items: 5
+  - name: "AI News"
+    url: "https://artificialintelligence-news.com/feed/"
+    enabled: true
+    max_items: 5
+  - name: "Berkeley AI Research"
+    url: "https://bair.berkeley.edu/blog/feed.xml"
+    enabled: true
+    max_items: 4
+
+  # Backup international sources (may be slower or blocked)
+  - name: "Wired AI"
+    url: "https://www.wired.com/feed/tag/ai/latest/rss"
+    enabled: false
+    max_items: 6
+  - name: "TechCrunch AI"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    enabled: false
+    max_items: 6
+  - name: "Ars Technica AI"
+    url: "https://arstechnica.com/tag/artificial-intelligence/feed/"
+    enabled: false
+    max_items: 6
+  - name: "VentureBeat AI"
+    url: "https://venturebeat.com/ai/feed/"
+    enabled: false
+    max_items: 4
+  - name: "Towards Data Science"
+    url: "https://towardsdatascience.com/feed"
+    enabled: false
+    max_items: 4
+  - name: "DeepMind Blog"
+    url: "https://deepmind.google/blog/feed/"
+    enabled: false
+    max_items: 4
+  - name: "Anthropic Blog"
+    url: "https://www.anthropic.com/news/rss"
+    enabled: false
+    max_items: 4
   - name: "AI Weekly"
     url: "https://aiweekly.co/rss"
     enabled: false
@@ -27,45 +106,66 @@ feeds:
     url: "https://www.artificial-intelligence.blog/category/news/feed"
     enabled: false
     max_items: 3
-  - name: "MIT AI News"
-    url: "https://news.mit.edu/topic/artificial-intelligence2/feed"
-    enabled: false
-    max_items: 3
-  - name: "OpenAI Blog"
-    url: "https://openai.com/blog/rss.xml"
-    enabled: true
-    max_items: 4
-  - name: "Google AI Blog"
-    url: "https://ai.googleblog.com/feeds/posts/default"
-    enabled: false
-    max_items: 4
-  - name: "DeepMind Blog"
-    url: "https://deepmind.google/blog/feed/"
-    enabled: false
-    max_items: 3
-  - name: "Anthropic Blog"
-    url: "https://www.anthropic.com/news"
-    enabled: false
-    max_items: 3
   - name: "NVIDIA AI Blog"
     url: "https://blogs.nvidia.com/ai/feed/"
     enabled: false
     max_items: 3
-  - name: "TechCrunch AI"
-    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
-    enabled: true
+  - name: "The Verge AI"
+    url: "https://www.theverge.com/rss/artificial-intelligence/index.xml"
+    enabled: false
     max_items: 3
 
 refresh:
-  max_articles: 10              # Maximum articles to display (more content)
-  lookback_hours: 24            # Only show articles from last N hours
-  interval_minutes: 1           # Auto-refresh interval (1 minute for testing)
+  max_articles: 50              # Maximum articles to fetch
+  articles_per_page: 1          # Articles to display per page (single article mode)
+  lookback_hours: 168           # Only show articles from last N hours (7 days)
+  interval_minutes: 10          # Content fetch interval (10 minutes for fresh content)
+  cycle_interval: 1             # Display change interval (1 minute for article cycling)
   timezone: "Asia/Shanghai"     # Timezone for timestamps
+  pagination_mode: true         # Enable pagination/cycling mode
+
+# Decoupled service configuration
+services:
+  content_fetch:
+    enabled: true               # Enable independent content fetching service
+    interval_minutes: 10        # Fetch new content every 10 minutes
+    max_articles_per_fetch: 50  # Maximum articles to fetch per cycle
+
+  display_scheduler:
+    enabled: true               # Enable independent display scheduler service
+    interval_minutes: 1         # Change display every 1 minute
+    min_display_interval: 30    # Minimum seconds between display updates
+    random_on_empty: true        # Show random content when no new articles available
+
+  health_monitor:
+    enabled: true               # Enable system health monitoring
+    check_interval_minutes: 5   # Check system health every 5 minutes
 
 network:
   timeout_seconds: 10           # Request timeout
   retries: 2                    # Number of retries
   retry_delay: 2                # Delay between retries (seconds)
+
+content_processing:
+  enable_summarization: true    # Enable AI content summarization
+  max_articles_to_process: 12   # Max articles to fetch full content for
+  summary_length: 400           # Maximum summary length in characters (longer for single article)
+  cache_duration_hours: 24      # How long to cache summaries
+  content_fetch_delay: 0.5      # Delay between content requests (seconds)
+  single_article_mode: true     # Display one article at a time
+  articles_per_page: 1          # Articles per display (single article mode)
+  cycle_interval: 10            # Minutes per article (longer for detailed reading)
+
+# Offline cache configuration
+offline_cache:
+  enabled: true                 # Enable offline caching
+  max_cached_articles: 50       # Maximum articles to cache for offline display
+  batch_fetch_count: 20         # Number of articles to process in one batch when online
+  cache_file: "data/offline_cache.json"  # Cache file location
+  image_cache_dir: "data/cached_images"   # Directory for cached display images
+  max_image_cache: 30           # Maximum pre-rendered images to cache
+  fallback_content_hours: 72    # Hours before showing "content expired" message
+  auto_refresh_when_online: true # Automatically fetch new content when network is available
 
 logging:
   level: "INFO"                 # Logging level (DEBUG, INFO, WARNING, ERROR)

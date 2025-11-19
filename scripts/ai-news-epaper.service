@@ -10,7 +10,7 @@ User=admin
 Group=admin
 WorkingDirectory=/home/admin/Github/epaper-with-ai-news
 Environment=PYTHONPATH=/home/admin/e-Paper/RaspberryPi_JetsonNano/python/lib
-ExecStart=/usr/bin/python3 src/main.py
+ExecStart=/usr/bin/python3 src/main.py --summaries
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=ai-news-epaper
@@ -19,8 +19,8 @@ SyslogIdentifier=ai-news-epaper
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
-ProtectHome=true
-ReadWritePaths=/var/log /tmp
+ProtectHome=read-only
+ReadWritePaths=/var/log /tmp /home/admin/Github/epaper-with-ai-news
 
 # Resource limits
 MemoryMax=128M
