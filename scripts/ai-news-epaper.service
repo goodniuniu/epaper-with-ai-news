@@ -1,0 +1,30 @@
+[Unit]
+Description=AI News E-paper Display Updater
+Documentation=https://github.com/epaper-with-ai-news
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=admin
+Group=admin
+WorkingDirectory=/home/admin/Github/epaper-with-ai-news
+Environment=PYTHONPATH=/home/admin/e-Paper/RaspberryPi_JetsonNano/python/lib
+ExecStart=/usr/bin/python3 src/main.py
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ai-news-epaper
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log /tmp
+
+# Resource limits
+MemoryMax=128M
+TasksMax=10
+
+[Install]
+WantedBy=multi-user.target

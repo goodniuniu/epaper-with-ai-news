@@ -1,0 +1,16 @@
+[Unit]
+Description=Run AI News E-paper updater periodically
+Documentation=https://github.com/epaper-with-ai-news
+Requires=ai-news-epaper.service
+
+[Timer]
+# Start 5 minutes after boot
+OnBootSec=5min
+# Run every 60 minutes (configurable in config.yml)
+OnUnitActiveSec=1min
+# Accuracy window (allow some flexibility for system load)
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

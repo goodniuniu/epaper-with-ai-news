@@ -1,0 +1,88 @@
+# AI News E-paper Display Configuration
+
+display:
+  width: 240                    # E-paper display width (pixels)
+  height: 360                   # E-paper display height (pixels)
+  rotation: 0                   # Display rotation (0, 90, 180, 270)
+  font_file: "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc"
+  font_file_fallback: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+  font_size_title: 20           # Title font size (smaller for more content)
+  font_size_headline: 16        # News headline font size (smaller for more content)
+  font_size_meta: 10            # Metadata (date, source) font size (smaller)
+  line_spacing: 2               # Line spacing in pixels (tighter)
+  margin: 8                     # Margin around content (smaller)
+  title_height: 40              # Space for title bar
+  footer_height: 25             # Space for footer
+
+feeds:
+  - name: "Wired AI"
+    url: "https://www.wired.com/feed/tag/ai/latest/rss"
+    enabled: true
+    max_items: 5
+  - name: "AI Weekly"
+    url: "https://aiweekly.co/rss"
+    enabled: false
+    max_items: 3
+  - name: "AI Blog News"
+    url: "https://www.artificial-intelligence.blog/category/news/feed"
+    enabled: false
+    max_items: 3
+  - name: "MIT AI News"
+    url: "https://news.mit.edu/topic/artificial-intelligence2/feed"
+    enabled: false
+    max_items: 3
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss.xml"
+    enabled: true
+    max_items: 4
+  - name: "Google AI Blog"
+    url: "https://ai.googleblog.com/feeds/posts/default"
+    enabled: false
+    max_items: 4
+  - name: "DeepMind Blog"
+    url: "https://deepmind.google/blog/feed/"
+    enabled: false
+    max_items: 3
+  - name: "Anthropic Blog"
+    url: "https://www.anthropic.com/news"
+    enabled: false
+    max_items: 3
+  - name: "NVIDIA AI Blog"
+    url: "https://blogs.nvidia.com/ai/feed/"
+    enabled: false
+    max_items: 3
+  - name: "TechCrunch AI"
+    url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    enabled: true
+    max_items: 3
+
+refresh:
+  max_articles: 10              # Maximum articles to display (more content)
+  lookback_hours: 24            # Only show articles from last N hours
+  interval_minutes: 1           # Auto-refresh interval (1 minute for testing)
+  timezone: "Asia/Shanghai"     # Timezone for timestamps
+
+network:
+  timeout_seconds: 10           # Request timeout
+  retries: 2                    # Number of retries
+  retry_delay: 2                # Delay between retries (seconds)
+
+logging:
+  level: "INFO"                 # Logging level (DEBUG, INFO, WARNING, ERROR)
+  logfile: "/tmp/ai-news-epaper.log"
+  max_log_size: 1048576         # Max log file size (1MB)
+  backup_count: 3               # Number of backup logs
+
+display_content:
+  title_text: "AI NEWS"         # Header title
+  show_date: true               # Show current date in header
+  show_time: true               # Show current time in header
+  show_source: true             # Show article source
+  show_update_time: true        # Show last update time in footer
+  empty_message: "暂无最新AI新闻"  # Message when no articles available
+  error_message: "网络异常，暂时无法获取新闻"  # Error message template
+
+epaper_driver:
+  # Reference to existing driver
+  existing_project_path: "/home/admin/Github/epaper-with-raspberrypi"
+  driver_init_method: "working"  # Use proven initialization method
