@@ -17,57 +17,71 @@ display:
   footer_height: 20             # Space for footer (reduced)
 
 feeds:
-  # Primary Chinese sources (more accessible in China mainland)
-  - name: "36氪 AI"
-    url: "https://36kr.com/search?q=AI&format=RSS"
-    enabled: true
-    max_items: 8
-  - name: "虎嗅 科技"
-    url: "https://www.huxiu.com/rss/0.xml"  # Technology focused
-    enabled: true
-    max_items: 8
-  - name: "机器之心"
-    url: "https://www.jiqizhixin.com/rss"
-    enabled: true
-    max_items: 8
-  - name: "量子位 AI"
-    url: "https://www.qbitai.com/feed"
-    enabled: true
-    max_items: 8
-  - name: "InfoQ China AI"
-    url: "https://www.infoq.cn/feed?topic=1"  # AI topics
-    enabled: true
-    max_items: 6
-  - name: "CSDN AI"
-    url: "https://blog.csdn.net/nav/ai/rss"
-    enabled: true
-    max_items: 6
-  - name: "博客园 AI"
-    url: "https://www.cnblogs.com/cate/ai/rss"
-    enabled: true
-    max_items: 6
-
-  # International sources (usually accessible in China)
+  # 🏆 Top 10 Must-Read RSS Sources (based on recommendations)
+  # AI Leaders (Highest Authority)
   - name: "OpenAI Blog"
     url: "https://openai.com/blog/rss.xml"
     enabled: true
-    max_items: 6
-  - name: "Google AI Blog"
-    url: "https://ai.googleblog.com/feeds/posts/default"
+    max_items: 3
+    priority: 1
+  - name: "Microsoft Research"
+    url: "https://www.microsoft.com/en-us/research/blog/feed/"
     enabled: true
-    max_items: 5
-  - name: "MIT Technology Review AI"
-    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed/"
+    max_items: 3
+    priority: 2
+  - name: "NVIDIA Blog"
+    url: "https://blogs.nvidia.com/feed/"
     enabled: true
-    max_items: 5
-  - name: "AI News"
-    url: "https://artificialintelligence-news.com/feed/"
-    enabled: true
-    max_items: 5
+    max_items: 3
+    priority: 2
+
+  # Academic & Research Frontiers
   - name: "Berkeley AI Research"
     url: "https://bair.berkeley.edu/blog/feed.xml"
     enabled: true
+    max_items: 3
+    priority: 1
+
+  # Developer & Tech Community
+  - name: "Hacker News"
+    url: "https://hnrss.org/frontpage"
+    enabled: true
+    max_items: 10
+    priority: 2
+  - name: "Towards Data Science"
+    url: "https://towardsdatascience.com/feed"
+    enabled: true
+    max_items: 5
+    priority: 3
+
+  # Chinese High-Quality Sources
+  - name: "量子位 AI"
+    url: "https://www.qbitai.com/feed"
+    enabled: true
+    max_items: 5
+    priority: 1
+  - name: "机器之心"
+    url: "https://www.jiqizhixin.com/rss"
+    enabled: true
     max_items: 4
+    priority: 2
+  - name: "36氪"
+    url: "https://36kr.com/feed"
+    enabled: true
+    max_items: 8
+    priority: 3
+
+  # Business & Startup News
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    enabled: true
+    max_items: 6
+    priority: 3
+
+  # Disabled less important feeds:
+  # - InfoQ China AI: Lower quality content
+  # - MIT Technology Review AI: Replaced by higher quality sources
+  # - AI News: Replaced by more authoritative sources
 
   # Backup international sources (may be slower or blocked)
   - name: "Wired AI"
@@ -116,26 +130,32 @@ feeds:
     max_items: 3
 
 refresh:
-  max_articles: 50              # Maximum articles to fetch
+  max_articles: 300             # Maximum articles to fetch per day (target: 300/day)
   articles_per_page: 1          # Articles to display per page (single article mode)
   lookback_hours: 168           # Only show articles from last N hours (7 days)
-  interval_minutes: 10          # Content fetch interval (10 minutes for fresh content)
-  cycle_interval: 1             # Display change interval (1 minute for article cycling)
+  interval_minutes: 20          # Content fetch interval (20 minutes = 72 fetches/day)
+  cycle_interval: 1             # Display change interval (1 minute per article)
   timezone: "Asia/Shanghai"     # Timezone for timestamps
   pagination_mode: true         # Enable pagination/cycling mode
+  articles_per_fetch: 50        # Articles per fetch cycle (50 × 72 = 3600, but limited by max_articles)
+  daily_target: 300            # Target articles per day for content variety
 
 # Decoupled service configuration
 services:
   content_fetch:
     enabled: true               # Enable independent content fetching service
-    interval_minutes: 10        # Fetch new content every 10 minutes
+    interval_minutes: 20        # Fetch new content every 20 minutes
     max_articles_per_fetch: 50  # Maximum articles to fetch per cycle
+    daily_limit: 300           # Daily article limit
 
   display_scheduler:
     enabled: true               # Enable independent display scheduler service
-    interval_minutes: 1         # Change display every 1 minute
-    min_display_interval: 30    # Minimum seconds between display updates
+    interval_minutes: 1         # Change display every 1 minute (exact requirement)
+    min_display_interval: 60    # Minimum seconds between display updates (1 minute)
     random_on_empty: true        # Show random content when no new articles available
+    unread_priority: true       # Prioritize unread articles
+    mark_as_read_after_display: true  # Mark articles as read after display
+    shuffle_after_all_read: true  # Shuffle and show random after all read
 
   health_monitor:
     enabled: true               # Enable system health monitoring
@@ -148,13 +168,27 @@ network:
 
 content_processing:
   enable_summarization: true    # Enable AI content summarization
-  max_articles_to_process: 12   # Max articles to fetch full content for
+  max_articles_to_process: 50   # Max articles to fetch full content for (increased)
   summary_length: 400           # Maximum summary length in characters (longer for single article)
   cache_duration_hours: 24      # How long to cache summaries
   content_fetch_delay: 0.5      # Delay between content requests (seconds)
   single_article_mode: true     # Display one article at a time
   articles_per_page: 1          # Articles per display (single article mode)
-  cycle_interval: 10            # Minutes per article (longer for detailed reading)
+  cycle_interval: 1             # Minutes per article (1 minute requirement)
+
+  # Content filtering and preprocessing
+  min_content_length: 50        # Minimum characters to keep an article
+  max_content_length: 10000     # Maximum characters to process
+  enable_content_filtering: true  # Filter out low-quality content
+  remove_duplicates: true       # Remove duplicate articles
+  track_read_status: true       # Track which articles have been read
+  preprocess_content: true      # Preprocess content for better display
+
+  # Quality filters
+  min_title_length: 10          # Minimum title characters
+  max_title_length: 200         # Maximum title characters
+  forbidden_keywords: []        # Keywords to filter out (empty = no filtering)
+  required_languages: ["zh", "en"]  # Accept Chinese and English articles
 
 # Offline cache configuration
 offline_cache:
@@ -169,7 +203,7 @@ offline_cache:
 
 logging:
   level: "INFO"                 # Logging level (DEBUG, INFO, WARNING, ERROR)
-  logfile: "/tmp/ai-news-epaper.log"
+  logfile: "./logs/ai-news-epaper.log"
   max_log_size: 1048576         # Max log file size (1MB)
   backup_count: 3               # Number of backup logs
 

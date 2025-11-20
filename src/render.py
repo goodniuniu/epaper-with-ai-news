@@ -62,8 +62,13 @@ class ImageRenderer:
         Returns:
             PIL image with rendered text
         """
-        # Create blank image
-        image = self.create_blank_image("1", background_color)
+        # Swap colors: We want white background with black text
+        # But if display shows opposite, we swap here
+        actual_background = "black"  # Black background for display
+        actual_text_color = "white"   # White text for display
+
+        # Create blank image in RGB mode first for better color control
+        image = Image.new("RGB", (self.display.width, self.display.height), actual_background)
         draw = ImageDraw.Draw(image)
 
         # Validate layout before rendering
@@ -73,13 +78,18 @@ class ImageRenderer:
         # Render each text line
         for line in lines:
             try:
-                # Use line-specific color if provided, otherwise use default
-                color = line.color if line.color != "black" else text_color
+                # Use line-specific color if provided, otherwise use swapped default
+                if line.color != "black":
+                    # For special colors, keep them as is
+                    color = line.color
+                else:
+                    # Use swapped text color
+                    color = actual_text_color
 
                 # Render text
                 draw.text((line.x, line.y), line.text, font=line.font, fill=color)
 
-                logger.debug(f"Rendered text: '{line.text[:30]}...' at ({line.x}, {line.y})")
+                logger.debug(f"Rendered text: '{line.text[:30]}...' at ({line.x}, {line.y}) with color {color}")
 
             except Exception as e:
                 logger.error(f"Error rendering text line '{line.text}': {e}")

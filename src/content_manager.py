@@ -18,6 +18,7 @@ from content_summarizer import ArticleSummary
 from config import Config
 from rss_sources import RSSSourceManager
 from content_summarizer import ContentProcessor
+from enhanced_content_processor import EnhancedContentProcessor
 from offline_cache import OfflineCacheManager
 
 logger = logging.getLogger(__name__)
@@ -35,7 +36,13 @@ class ContentManager:
         """
         self.config = config
         self.rss_manager = RSSSourceManager(config)
-        self.content_processor = ContentProcessor(config)
+
+        # Use enhanced content processor for filtering and quality control
+        if config.content_processing.enable_content_filtering:
+            self.content_processor = EnhancedContentProcessor(config)
+        else:
+            self.content_processor = ContentProcessor(config)
+
         self.offline_cache = OfflineCacheManager(config)
 
         # Content storage

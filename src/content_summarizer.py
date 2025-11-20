@@ -287,7 +287,16 @@ class ContentProcessor:
     def __init__(self, config: Config):
         self.config = config
         self.fetcher = ArticleContentFetcher(config)
-        self.summarizer = AISummarizer(config)
+
+        # Try to use enhanced AI summarizer first
+        try:
+            from enhanced_ai_summarizer import EnhancedAISummarizer
+            self.summarizer = EnhancedAISummarizer(config)
+            logger.info("Using enhanced AI summarizer with multiple service providers")
+        except ImportError as e:
+            logger.warning(f"Enhanced AI summarizer not available: {e}, using fallback")
+            self.summarizer = AISummarizer(config)
+
         self.cache_dir = Path("data/article_cache")
         self.cache_dir.mkdir(exist_ok=True)
 

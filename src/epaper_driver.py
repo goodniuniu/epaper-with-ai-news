@@ -163,16 +163,35 @@ class EpaperDriver:
                 image = image.resize((240, 360), Image.Resampling.LANCZOS)
                 logger.info("Resized image to match display dimensions")
 
-            # Ensure image is in correct mode
+            # Ensure image is in correct mode for white background with black text
             if image.mode != "1":
-                logger.debug(f"Converting image from {image.mode} to 1-bit mode")
-                image = image.convert("1")
+                logger.debug(f"Converting image from {image.mode} to 1-bit mode (white background, black text)")
+
+                # For white background with black text, we need to ensure proper color mapping
+                # In 1-bit mode: 0=black, 1=white (255 in PIL). We want white background with black text.
+
+                if image.mode == "RGB":
+                    # Ensure pure white background and black text before conversion
+                    # Convert to grayscale first
+                    gray_image = image.convert("L")
+                    # Then to 1-bit with white=255, black=0
+                    image = gray_image.convert("1", dither=Image.NONE)
+                elif image.mode == "L":
+                    # Direct conversion from grayscale
+                    image = image.convert("1", dither=Image.NONE)
+                else:
+                    # Handle other modes by converting to RGB first
+                    rgb_image = image.convert("RGB")
+                    gray_image = rgb_image.convert("L")
+                    image = gray_image.convert("1", dither=Image.NONE)
 
             # Display the image using the working method
             logger.info("Displaying image on e-paper...")
 
             # Use the display method that works (from handover document)
-            self.epd.display_NUM(self.epd.WHITE)  # Clear first
+            # Try clearing to BLACK to see if that gives us white background effect
+            # This is experimental - some e-paper displays have inverted color mapping
+            self.epd.display_NUM(self.epd.BLACK)  # Try clearing to black
             self.epd.lut_GC()  # Load lookup table
 
             # Display the image using the working method from existing project

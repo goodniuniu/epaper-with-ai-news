@@ -1,0 +1,12 @@
+{
+  "summary": "A group of quantum physicists claims to have created a version of the powerful reasoning AI model DeepSeek R1 that strips out the censorship built into the original by its Chinese creators The scientists at Multiverse Computing, a Spanish firm specializing in quantum-inspired AI techniques, creat...",
+  "key_points": [
+    "Using these so-called tensor networks shrinks the size of the model significantly and allows a complex AI system to be expressed more efficiently",
+    "Most large language models today demand high-end GPUs and significant computing power to train and run",
+    "They found that models created in China exhibit significantly higher rates of censorship, particularly in response to Chinese-language prompts"
+  ],
+  "content_length": 7064,
+  "summary_length": 300,
+  "processing_time": 0.0010704994201660156,
+  "cached_at": 1763546851.3790362
+}

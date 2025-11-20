@@ -37,6 +37,7 @@ class FeedConfig:
     url: str
     enabled: bool
     max_items: int
+    priority: int = 3  # Default priority
 
 @dataclass
 class RefreshConfig:
@@ -48,6 +49,8 @@ class RefreshConfig:
     cycle_interval: int
     timezone: str
     pagination_mode: bool
+    articles_per_fetch: int = 50
+    daily_target: int = 300
 
 @dataclass
 class NetworkConfig:
@@ -75,6 +78,26 @@ class ContentProcessingConfig:
     single_article_mode: bool
     articles_per_page: int
     cycle_interval: int
+
+    # Content filtering and preprocessing
+    min_content_length: int = 50
+    max_content_length: int = 10000
+    enable_content_filtering: bool = True
+    remove_duplicates: bool = True
+    track_read_status: bool = True
+    preprocess_content: bool = True
+
+    # Quality filters
+    min_title_length: int = 10
+    max_title_length: int = 200
+    forbidden_keywords: list = None
+    required_languages: list = None
+
+    def __post_init__(self):
+        if self.forbidden_keywords is None:
+            self.forbidden_keywords = []
+        if self.required_languages is None:
+            self.required_languages = ["zh", "en"]
 
 @dataclass
 class DisplayContentConfig:
@@ -105,6 +128,7 @@ class ServicesConfig:
     enabled: bool
     interval_minutes: int
     max_articles_per_fetch: int = 50
+    daily_limit: int = 300
 
 @dataclass
 class DisplaySchedulerConfig:
@@ -113,6 +137,9 @@ class DisplaySchedulerConfig:
     interval_minutes: int
     min_display_interval: int
     random_on_empty: bool
+    unread_priority: bool = True
+    mark_as_read_after_display: bool = True
+    shuffle_after_all_read: bool = True
 
 @dataclass
 class HealthMonitorConfig:

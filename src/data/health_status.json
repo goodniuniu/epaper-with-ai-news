@@ -1,0 +1,191 @@
+{
+  "overall_status": "warning",
+  "timestamp": "2025-11-20T10:10:37.061402",
+  "uptime_seconds": 61.09018325805664,
+  "metrics": {
+    "cpu_usage": {
+      "name": "cpu_usage",
+      "value": 55.9,
+      "unit": "percent",
+      "status": "healthy",
+      "threshold_warning": 70,
+      "threshold_critical": 90,
+      "last_check": "2025-11-20 10:10:36.984693",
+      "description": "CPU usage percentage"
+    },
+    "memory_usage": {
+      "name": "memory_usage",
+      "value": 23.7,
+      "unit": "percent",
+      "status": "healthy",
+      "threshold_warning": 80,
+      "threshold_critical": 95,
+      "last_check": "2025-11-20 10:10:36.985115",
+      "description": "Memory usage percentage"
+    },
+    "load_average": {
+      "name": "load_average",
+      "value": 1.22119140625,
+      "unit": "load",
+      "status": "healthy",
+      "threshold_warning": 2.8,
+      "threshold_critical": 3.6,
+      "last_check": "2025-11-20 10:10:36.985228",
+      "description": "System load average (1 minute)"
+    },
+    "network_status": {
+      "name": "network_status",
+      "value": "online",
+      "unit": "status",
+      "status": "healthy",
+      "threshold_warning": "offline",
+      "threshold_critical": "offline",
+      "last_check": "2025-11-20 10:10:37.005339",
+      "description": "Network connectivity status"
+    },
+    "connection_quality": {
+      "name": "connection_quality",
+      "value": "good",
+      "unit": "quality",
+      "status": "healthy",
+      "threshold_warning": "poor",
+      "threshold_critical": "offline",
+      "last_check": "2025-11-20 10:10:37.047703",
+      "description": "Network connection quality"
+    },
+    "disk_usage": {
+      "name": "disk_usage",
+      "value": 79.51564167191653,
+      "unit": "percent",
+      "status": "healthy",
+      "threshold_warning": 80,
+      "threshold_critical": 95,
+      "last_check": "2025-11-20 10:10:37.047882",
+      "description": "Disk usage percentage"
+    },
+    "free_space": {
+      "name": "free_space",
+      "value": 2.142902374267578,
+      "unit": "GB",
+      "status": "healthy",
+      "threshold_warning": 1,
+      "threshold_critical": 0.5,
+      "last_check": "2025-11-20 10:10:37.047901",
+      "description": "Free disk space in GB"
+    },
+    "available_memory": {
+      "name": "available_memory",
+      "value": 5954.01171875,
+      "unit": "MB",
+      "status": "healthy",
+      "threshold_warning": 100,
+      "threshold_critical": 50,
+      "last_check": "2025-11-20 10:10:37.048685",
+      "description": "Available memory in MB"
+    },
+    "swap_usage": {
+      "name": "swap_usage",
+      "value": 0.0,
+      "unit": "percent",
+      "status": "healthy",
+      "threshold_warning": 50,
+      "threshold_critical": 80,
+      "last_check": "2025-11-20 10:10:37.048738",
+      "description": "Swap memory usage percentage"
+    },
+    "cpu_temp_cpu_thermal": {
+      "name": "cpu_temp_cpu_thermal",
+      "value": 55.504,
+      "unit": "°C",
+      "status": "healthy",
+      "threshold_warning": 70,
+      "threshold_critical": 85,
+      "last_check": "2025-11-20 10:10:37.054553",
+      "description": "CPU temperature - cpu_thermal"
+    },
+    "process_count": {
+      "name": "process_count",
+      "value": 237,
+      "unit": "count",
+      "status": "warning",
+      "threshold_warning": 200,
+      "threshold_critical": 300,
+      "last_check": "2025-11-20 10:10:37.055693",
+      "description": "Number of running processes"
+    },
+    "service_ssh": {
+      "name": "service_ssh",
+      "value": "healthy",
+      "unit": "status",
+      "status": "healthy",
+      "threshold_warning": "warning",
+      "threshold_critical": "critical",
+      "last_check": "2025-11-20 10:10:37.057413",
+      "description": "ssh service status"
+    },
+    "service_http": {
+      "name": "service_http",
+      "value": "warning",
+      "unit": "status",
+      "status": "warning",
+      "threshold_warning": "warning",
+      "threshold_critical": "critical",
+      "last_check": "2025-11-20 10:10:37.058427",
+      "description": "http service status"
+    },
+    "service_https": {
+      "name": "service_https",
+      "value": "warning",
+      "unit": "status",
+      "status": "warning",
+      "threshold_warning": "warning",
+      "threshold_critical": "critical",
+      "last_check": "2025-11-20 10:10:37.059568",
+      "description": "https service status"
+    },
+    "uptime": {
+      "name": "uptime",
+      "value": 0.016969348722034032,
+      "unit": "hours",
+      "status": "healthy",
+      "threshold_warning": 168,
+      "threshold_critical": 720,
+      "last_check": "2025-11-20 10:10:37.060888",
+      "description": "Application uptime in hours"
+    },
+    "log_file_size": {
+      "name": "log_file_size",
+      "value": 0.05656623840332031,
+      "unit": "MB",
+      "status": "healthy",
+      "threshold_warning": 10,
+      "threshold_critical": 50,
+      "last_check": "2025-11-20 10:10:37.061326",
+      "description": "Log file size in MB"
+    }
+  },
+  "services": {
+    "health_monitor": {
+      "status": "running",
+      "uptime": 61.090219497680664,
+      "last_check": "2025-11-20T10:10:37.061445"
+    },
+    "network_detector": {
+      "status": "running",
+      "internet_available": true,
+      "last_check": 1763604636.9852507
+    },
+    "cache": {
+      "status": "error"
+    }
+  },
+  "alerts": [
+    {
+      "component": "cache",
+      "severity": "error",
+      "message": "Cache health check failed: 'hit_rate'",
+      "timestamp": "2025-11-20T10:10:37.060798"
+    }
+  ],
+  "recommendations": []
+}
